@@ -1,0 +1,1 @@
+Projet séparé du projet global. Les dépendances et lockfiles sont générés à la première installation. Compilation, tests, Docker et GitHub Actions à vérifier sur votre machine.

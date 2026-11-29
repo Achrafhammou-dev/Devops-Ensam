@@ -1,0 +1,17 @@
+groups:
+  - name: devops-lab
+    rules:
+      - alert: AppDown
+        expr: up{job="node-app"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "API Node.js indisponible"
+      - alert: HighErrorRate
+        expr: (sum(rate(http_errors_total[1m])) / clamp_min(sum(rate(http_requests_total[1m])), 0.001)) > 0.2
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Plus de 20% de réponses HTTP 5xx"

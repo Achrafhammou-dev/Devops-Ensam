@@ -1,0 +1,2 @@
+:root { color-scheme: dark; font-family: Inter, system-ui, -apple-system, sans-serif; background:#0a1120; color:#e8eef9; font-synthesis:none; }
+* { box-sizing:border-box; } body { margin:0; min-width:300px; } button,a { font:inherit; } button:focus-visible,a:focus-visible { outline:2px solid #85ddf7; outline-offset:4px; } a { color:#8bdaf1; }

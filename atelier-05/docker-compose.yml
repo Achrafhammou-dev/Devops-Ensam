@@ -1,0 +1,13 @@
+services:
+  angular-app:
+    build: .
+    ports: ["127.0.0.1:8081:80"]
+    depends_on: [mongodb]
+  mongodb:
+    image: mongo:7
+    ports: ["127.0.0.1:27017:27017"]
+    environment:
+      MONGO_INITDB_DATABASE: angular_db
+    volumes: ["mongo-data:/data/db"]
+volumes:
+  mongo-data:

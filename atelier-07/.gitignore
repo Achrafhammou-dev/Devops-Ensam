@@ -1,0 +1,13 @@
+node_modules/
+.angular/
+dist/
+out-tsc/
+coverage/
+.env
+.env.*
+!.env.example
+logs/*
+!logs/.gitkeep
+api/logs/
+*.log
+.DS_Store

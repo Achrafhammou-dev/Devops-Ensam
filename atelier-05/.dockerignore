@@ -1,0 +1,14 @@
+node_modules
+.angular
+dist
+out-tsc
+coverage
+.git
+.github
+.env
+.env.*
+api
+logs
+monitoring
+scripts
+docs

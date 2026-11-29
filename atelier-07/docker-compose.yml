@@ -1,0 +1,62 @@
+services:
+  app:
+    build: ./api
+    ports:
+    - 127.0.0.1:3000:3000
+    environment:
+      PORT: '3000'
+      MONGO_HOST: mongodb
+      MONGO_USER: ${MONGO_USER:?Create .env from .env.example}
+      MONGO_PASSWORD: ${MONGO_PASSWORD:?Create .env from .env.example}
+      MONGO_DATABASE: angular_db
+    volumes:
+    - ./logs:/app/logs
+    depends_on:
+      mongodb:
+        condition: service_healthy
+  mongodb:
+    image: mongo:7
+    ports:
+    - 127.0.0.1:27017:27017
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:?Create .env from .env.example}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?Create .env from .env.example}
+      MONGO_INITDB_DATABASE: angular_db
+    volumes:
+    - mongo-data:/data/db
+    healthcheck:
+      test:
+      - CMD
+      - mongosh
+      - --quiet
+      - --eval
+      - 'quit(db.adminCommand(''ping'').ok ? 0 : 1)'
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    ports:
+    - 127.0.0.1:9090:9090
+    volumes:
+    - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+    - prometheus-data:/prometheus
+  grafana:
+    image: grafana/grafana:12.1.0
+    ports:
+    - 127.0.0.1:3001:3000
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Create .env from .env.example}
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+    volumes:
+    - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+    - ./monitoring/grafana/dashboards:/etc/grafana/dashboards:ro
+    - grafana-data:/var/lib/grafana
+    depends_on:
+    - prometheus
+volumes:
+  mongo-data: null
+  prometheus-data: null
+  grafana-data: null

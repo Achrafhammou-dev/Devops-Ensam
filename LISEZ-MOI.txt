@@ -1,0 +1,3 @@
+Quatre projets indépendants : atelier-03, atelier-05, atelier-06, atelier-07.
+Suivre le README.md de chaque dossier.
+Compilation et tests réels à valider localement.

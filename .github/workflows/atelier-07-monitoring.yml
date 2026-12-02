@@ -58,18 +58,18 @@ jobs:
 
       - name: Verify API health
         run: |
-          curl --retry 30 --retry-delay 2 --retry-connrefused --fail http://localhost:3000/health
+          curl --retry 30 --retry-delay 2 --retry-connrefused --retry-all-errors --connect-timeout 5 --max-time 10 --fail http://localhost:3000/health
 
       - name: Verify metrics endpoint
         run: curl --fail http://localhost:3000/metrics
 
       - name: Verify Prometheus
         run: |
-          curl --retry 30 --retry-delay 2 --retry-connrefused --fail http://localhost:9090/-/ready
+          curl --retry 30 --retry-delay 2 --retry-connrefused --retry-all-errors --connect-timeout 5 --max-time 10 --fail http://localhost:9090/-/ready
 
       - name: Verify Grafana
         run: |
-          curl --retry 30 --retry-delay 2 --retry-connrefused --fail http://localhost:3001/api/health
+          curl --retry 30 --retry-delay 2 --retry-connrefused --retry-all-errors --connect-timeout 5 --max-time 10 --fail http://localhost:3001/api/health
 
       - name: Display services
         run: docker compose ps
@@ -81,3 +81,4 @@ jobs:
       - name: Stop services
         if: always()
         run: docker compose down
+
